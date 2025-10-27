@@ -1,6 +1,6 @@
 import asyncio
-import contextlib
 import cProfile
+import contextlib
 import importlib
 import inspect
 import io
@@ -21,22 +21,18 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 from pydantic import ValidationError
 
-
+import appdaemon.ad_exceptions as ade
+from appdaemon import utils
 from appdaemon.dependency import DependencyResolutionFail, find_all_dependents, get_full_module_name
 from appdaemon.dependency_manager import DependencyManager
 from appdaemon.models.config import AllAppConfig, AppConfig, GlobalModule
-from appdaemon.models.config.app import SequenceConfig
+from appdaemon.models.config.sequence import SequenceConfig
+from appdaemon.models.internal.app_management import LoadingActions, ManagedObject, UpdateActions, UpdateMode
 from appdaemon.models.internal.file_check import FileCheck
 
-from . import exceptions as ade
-from . import utils
-from .models.internal.app_management import LoadingActions, ManagedObject, UpdateActions, UpdateMode
-
 if TYPE_CHECKING:
-    from .appdaemon import AppDaemon
-    from .adbase import ADBase
-    from .adapi import ADAPI
-    from .plugin_management import PluginBase
+    from adbase import ADBase
+    from adapi import ADAPI
 
 T = TypeVar("T")
 
@@ -724,9 +720,9 @@ class AppManagement:
         update_actions.apps.init |= {
             name for name, cfg in self.app_config.root.items()
             if name not in self.objects
-            and isinstance(cfg, AppConfig)
-            and not cfg.disable
-            and await self.get_state(name) != "compile_error"
+               and isinstance(cfg, AppConfig)
+               and not cfg.disable
+               and await self.get_state(name) != "compile_error"
         }  # fmt: skip
 
         if self.AD.threading.pin_apps:
@@ -1099,10 +1095,10 @@ class AppManagement:
     def get_namespace_apps(self, namespace: str) -> set[str]:
         return set(
             app_name
-            for app_name, cfg in self.app_config.root.items()   # For each config key
-            if isinstance(cfg, AppConfig) and                   # The config key is for an app
-            (mo := self.objects.get(app_name)) and              # There's a valid ManagedObject
-            mo.object.namespace == namespace                    # Its namespace matches
+            for app_name, cfg in self.app_config.root.items()  # For each config key
+            if isinstance(cfg, AppConfig) and  # The config key is for an app
+            (mo := self.objects.get(app_name)) and  # There's a valid ManagedObject
+            mo.object.namespace == namespace  # Its namespace matches
         )  # fmt: skip
 
     async def _stop_plugin_apps(self, plugin_ns: str | None, update_actions: UpdateActions):

@@ -9,15 +9,14 @@ from logging import Logger
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Type
 
-from . import exceptions as ade
-from . import utils
-from .app_management import UpdateMode
-from .models.config import AppConfig
-from .models.config.plugin import PluginConfig
+import appdaemon.ad_exceptions as ade
+from appdaemon import utils
+from appdaemon.app_management import UpdateMode
+from appdaemon.models.config import AppConfig
+from appdaemon.models.config.plugin import PluginConfig
 
 if TYPE_CHECKING:
-    from .adapi import ADAPI
-    from .appdaemon import AppDaemon
+    pass
 
 
 class PluginBase(abc.ABC):
@@ -199,7 +198,7 @@ class PluginBase(abc.ABC):
                 self.AD.app_management.check_app_updates(
                     plugin_ns=self.namespace,
                     mode=UpdateMode.PLUGIN_RESTART
-            ))  # fmt: skip
+                ))  # fmt: skip
 
 
 class PluginManagement:
@@ -245,25 +244,25 @@ class PluginManagement:
         self.logger = ad.logging.get_child("_plugin_management")
         self.error = self.AD.logging.get_error()
 
-        # Add built in plugins to path
+        # Add built in plugins to path (do NOT insert into sys.path to avoid duplicate package loads)
         for plugin_path in self.plugin_paths:
-            sys.path.insert(0, plugin_path.as_posix())
+            # no sys.path.insert(0, plugin_path.as_posix())
             plugin_file = plugin_path / f"{plugin_path.name}plugin.py"
             if not plugin_file.exists():
                 self.logger.warning(f"Plugin module {plugin_file} does not exist")
 
-        # Now custom plugins
+        # Now custom plugins (do NOT insert into sys.path)
         custom_plugin_dir = self.AD.config_dir / "custom_plugins"
         if custom_plugin_dir.exists() and custom_plugin_dir.is_dir():
             custom_plugins = [
                 p for p in custom_plugin_dir.iterdir()
                 if p.is_dir()
-                and not p.name.startswith("_")
-            ]  # fmt: skip
+                   and not p.name.startswith("_")
+            ]
         else:
             custom_plugins = []
         for plugin_path in custom_plugins:
-            sys.path.insert(0, plugin_path.as_posix())
+            # do not mutate sys.path here
             assert (plugin_path / f"{plugin_path.name}plugin.py").exists(), "Plugin module does not exist"
 
         # get the names up here to avoid some unnecessary iteration later
@@ -288,7 +287,25 @@ class PluginManagement:
                     try:
                         module = importlib.import_module(cfg.plugin_module)
                     except ModuleNotFoundError as e:
-                        raise ade.PluginMissingError(cfg.type, name) from e
+                        # Fallback: try loading from discovered custom_plugins without mutating sys.path
+                        loaded = False
+                        for plugin_path in custom_plugins:
+                            candidate = plugin_path / f"{plugin_path.name}plugin.py"
+                            if not candidate.exists():
+                                continue
+                            try:
+                                spec = importlib.util.spec_from_file_location(cfg.plugin_module, candidate)
+                                if spec and spec.loader:
+                                    module = importlib.util.module_from_spec(spec)
+                                    spec.loader.exec_module(module)
+                                    # ensure future imports resolve to the same module object
+                                    sys.modules[cfg.plugin_module] = module
+                                    loaded = True
+                                    break
+                            except SyntaxError as se:
+                                raise ade.PluginLoadError(cfg.type, name) from se
+                        if not loaded:
+                            raise ade.PluginMissingError(cfg.type, name) from e
                     except SyntaxError as e:
                         raise ade.PluginLoadError(cfg.type, name) from e
 
@@ -307,7 +324,7 @@ class PluginManagement:
                     namespace = plugin.config.namespace
                     match self.plugin_objs.get(namespace):
                         case None:
-                            pass # This means the namespace is not already taken, which is good
+                            pass  # This means the namespace is not already taken, which is good
                         case {"object": PluginBase(name=str(existing_plugin))}:
                             raise ade.PluginNamespaceError(name, namespace, existing_plugin)
 
@@ -451,13 +468,11 @@ class PluginManagement:
     def get_plugin_meta(self, namespace: str) -> dict:
         return self.plugin_meta.get(namespace, {})
 
-
     def _ready_events(self) -> Generator[tuple[str, asyncio.Event]]:
         for plugin_cfg in self.plugin_objs.values():
             match plugin_cfg:
                 case {"object": PluginBase(name=str(name), ready_event=asyncio.Event() as event)}:
                     yield name, event
-
 
     async def wait_for_plugins(self, timeout: float | None = None):
         """Waits for the user-configured plugin startup conditions.

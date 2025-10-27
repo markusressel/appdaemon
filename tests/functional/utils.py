@@ -3,7 +3,7 @@ from contextlib import AbstractAsyncContextManager
 from datetime import timedelta
 
 import pytest
-from appdaemon.appdaemon import AppDaemon
+from appdaemon.ad_appdaemon import AppDaemon
 
 from tests.utils import assert_timedelta, filter_caplog
 

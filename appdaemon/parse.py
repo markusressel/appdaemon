@@ -331,7 +331,6 @@ def parse_datetime(
 
     """
 
-
     match now:
         case str() as now_str:
             now = datetime.fromisoformat(now_str)

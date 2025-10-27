@@ -8,11 +8,9 @@ from typing import Any
 
 import paho.mqtt.client as mqtt
 
-import appdaemon.utils as utils
-from appdaemon.appdaemon import AppDaemon
+from appdaemon import utils
+from appdaemon.models.config.plugin import MQTTConfig
 from appdaemon.plugin_management import PluginBase
-
-from ...models.config.plugin import MQTTConfig
 
 
 class MqttPlugin(PluginBase):

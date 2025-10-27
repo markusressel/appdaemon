@@ -11,11 +11,12 @@ from logging import Logger
 from time import perf_counter
 from typing import TYPE_CHECKING
 
-from . import exceptions as ade
-from . import utils
+import ad_exceptions as ade
+import utils
+import version
 
 if TYPE_CHECKING:
-    from .appdaemon import AppDaemon
+    pass
 
 
 @dataclass
@@ -111,7 +112,7 @@ class Utility:
 
         self.booted = await self.AD.sched.get_now()
         boot_time_str = self.booted.replace(microsecond=0).isoformat()
-        await self.AD.state.add_entity("admin", "sensor.appdaemon_version", utils.__version__)
+        await self.AD.state.add_entity("admin", "sensor.appdaemon_version", version.__version__)
         await self.AD.state.add_entity("admin", "sensor.appdaemon_uptime", str(datetime.timedelta(0)))
         await self.AD.state.add_entity("admin", "sensor.appdaemon_booted", boot_time_str)
 

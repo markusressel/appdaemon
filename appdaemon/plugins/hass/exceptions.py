@@ -1,7 +1,6 @@
 from dataclasses import dataclass, field
 
-
-from appdaemon import exceptions as ade
+from appdaemon import ad_exceptions as ade
 
 
 @dataclass
@@ -41,6 +40,7 @@ class ScriptNotFound(ade.AppDaemonException):
         if self.namespace != "default":
             res += f" with namespace '{self.namespace}'"
         return res
+
 
 @dataclass
 class HassConnectionError(ade.AppDaemonException):

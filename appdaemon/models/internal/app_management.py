@@ -7,10 +7,9 @@ from logging import Logger
 from pathlib import Path
 from typing import Any, Literal
 
-from appdaemon.models.config import AppConfig
-
-from ...dependency import find_all_dependents, topo_sort
-from ...dependency_manager import DependencyManager
+from models.config import AppConfig
+from dependency import find_all_dependents, topo_sort
+from dependency_manager import DependencyManager
 
 
 class UpdateMode(Enum):
@@ -31,7 +30,6 @@ class UpdateMode(Enum):
     PLUGIN_RESTART = auto()
     TERMINATE = auto()
     TESTING = auto()
-
 
 
 @dataclass

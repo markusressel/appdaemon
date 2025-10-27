@@ -12,7 +12,6 @@ import asyncio
 import functools
 import itertools
 import json
-import logging
 import logging.config
 import os
 import signal
@@ -23,17 +22,17 @@ from logging import Logger
 from pathlib import Path
 from time import perf_counter
 
-import appdaemon.appdaemon as ad
-import appdaemon.utils as utils
-from appdaemon import exceptions as ade
+import ad_exceptions as ade
+import appdaemon.ad_appdaemon as ad
+import utils
+import version
+from appdaemon.ad_exceptions import NoADConfig
+from appdaemon.ad_http import HTTP
+from appdaemon.ad_logging import Logging
 from appdaemon.app_management import UpdateMode
-from appdaemon.appdaemon import AppDaemon
-from appdaemon.exceptions import NoADConfig
-from appdaemon.http import HTTP
-from appdaemon.logging import Logging
-
-from .dependency_manager import DependencyManager
-from .models.config.yaml import MainConfig
+from appdaemon.ad_appdaemon import AppDaemon
+from appdaemon.dependency_manager import DependencyManager
+from appdaemon.models.config.yaml import MainConfig
 
 logger = logging.getLogger(__name__)
 err_logger = logging.getLogger("bare")
@@ -47,7 +46,6 @@ try:
     import uvloop
 except ImportError:
     uvloop = None
-
 
 # This dict sets up the default logging before the config has even been read.
 PRE_LOGGING = {
@@ -131,7 +129,7 @@ def parse_arguments() -> argparse.Namespace:
         choices=["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"],
     )
     parser.add_argument("-m", "--moduledebug", nargs=2, action="append")
-    parser.add_argument("-v", "--version", action="version", version="%(prog)s " + utils.__version__)
+    parser.add_argument("-v", "--version", action="version", version="%(prog)s " + version.__version__)
     parser.add_argument("--profiledash", help=argparse.SUPPRESS, action="store_true")
     parser.add_argument("--write_toml", help="use TOML for creating new app configuration files", action="store_true")
     # TODO Implement --write_toml
@@ -300,10 +298,10 @@ class ADMain:
             )
 
         except Exception as e:
-            # err_logger.exception(e)
+            err_logger.exception(e)
             ade.user_exception_block(logger, e, None, header="Failed to configure AppDaemon")
-            sys.exit(1)
-            # raise ade.StartupAbortedException() from e
+            # sys.exit(1)
+            raise ade.StartupAbortedException() from e
 
     def __enter__(self):
         try:
@@ -471,10 +469,10 @@ class ADMain:
         try:
             # Startup message
             self.logger.info("-" * 60)
-            self.logger.info("AppDaemon Version %s starting", utils.__version__)
+            self.logger.info("AppDaemon Version %s starting", version.__version__)
 
-            if utils.__version_comments__ is not None and utils.__version_comments__ != "":
-                self.logger.info("Additional version info: %s", utils.__version_comments__)
+            if version.__version_comments__ is not None and version.__version_comments__ != "":
+                self.logger.info("Additional version info: %s", version.__version_comments__)
 
             self.logger.info("-" * 60)
             self.logger.info("Python version is %s.%s.%s", *sys.version_info[:3])

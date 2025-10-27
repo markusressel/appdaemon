@@ -4,8 +4,8 @@ from typing import Annotated, Any, Literal, Union
 
 from pydantic import BaseModel, BeforeValidator, Discriminator, Field, RootModel, Tag, WrapSerializer, model_validator
 
-from ... import exceptions as ade
-from .common import ParsedTimedelta
+from models.config.common import ParsedTimedelta
+import ad_exceptions as ade
 
 
 class SequenceStep(BaseModel):
@@ -33,6 +33,7 @@ class ServiceCallStep(SequenceStep, extra="allow"):
     domain: str
     namespace: str | None = None
     loop_step: LoopStep | None = None
+
     # any of the extra kwargs will go to the service call
 
     @model_validator(mode="before")

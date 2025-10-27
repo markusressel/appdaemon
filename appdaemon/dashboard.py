@@ -13,7 +13,7 @@ from collections import OrderedDict
 import yaml
 from jinja2 import BaseLoader, Environment, FileSystemLoader, select_autoescape
 
-import appdaemon.utils as ha
+import utils as ha
 
 
 class Dashboard:

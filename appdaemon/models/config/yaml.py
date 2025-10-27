@@ -4,13 +4,12 @@ from typing import Annotated, Any
 from pydantic import BaseModel, Field, model_validator
 from typing_extensions import deprecated
 
-from appdaemon import utils
-
-from .appdaemon import AppDaemonConfig
-from .dashboard import DashboardConfig
-from .http import HTTPConfig
-from .log import AppDaemonFullLogConfig
-from .misc import AppDaemonCLIKwargs
+import utils
+from appdaemon.models.config.appdaemon import AppDaemonConfig
+from appdaemon.models.config.dashboard import DashboardConfig
+from appdaemon.models.config.http import HTTPConfig
+from appdaemon.models.config.log import AppDaemonFullLogConfig
+from appdaemon.models.config.misc import AppDaemonCLIKwargs
 
 
 class MainConfig(BaseModel):

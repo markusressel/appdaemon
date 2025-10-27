@@ -6,12 +6,12 @@ from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 
-from . import exceptions as ade
-from . import utils
-from .models.config.sequence import Sequence, SequenceConfig, SequenceStep, ServiceCallStep, SleepStep, SubSequenceStep, WaitStateStep
+import ad_exceptions as ade
+import utils
+from models.config.sequence import Sequence, SequenceConfig, SequenceStep, ServiceCallStep, SleepStep, SubSequenceStep, WaitStateStep
 
 if TYPE_CHECKING:
-    from .appdaemon import AppDaemon
+    pass
 
 
 class Sequences:

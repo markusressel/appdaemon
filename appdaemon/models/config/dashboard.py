@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 
-from .common import BoolNum, CoercedPath
+from models.config.common import BoolNum, CoercedPath
 
 
 class DashboardConfig(BaseModel):

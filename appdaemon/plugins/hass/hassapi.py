@@ -6,11 +6,11 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Callable, Literal, Type, overload
 
-from appdaemon import exceptions as ade
-from appdaemon import utils
+import appdaemon.ad_exceptions as ade
+import utils
 from appdaemon.adapi import ADAPI
 from appdaemon.adbase import ADBase
-from appdaemon.appdaemon import AppDaemon
+from appdaemon.ad_appdaemon import AppDaemon
 from appdaemon.models.notification.android import AndroidData
 from appdaemon.models.notification.base import NotificationData
 from appdaemon.models.notification.iOS import iOSData
@@ -21,19 +21,18 @@ from appdaemon.services import ServiceCallback
 
 # Check if the module is being imported using the legacy method
 if __name__ == Path(__file__).name:
-    from appdaemon.logging import Logging
+    from appdaemon.ad_logging import Logging
 
     # It's possible to instantiate the Logging system again here because it's a singleton, and it will already have been
     # created at this point if the legacy import method is being used by an app. Using this accounts for the user maybe
     # having configured the error logger to use a different name than 'Error'
     Logging().get_error().warning(
         "Importing 'hassapi' directly is deprecated and will be removed in a future version. "
-        "To use the Hass plugin use 'from appdaemon.plugins.hass import Hass' instead.",
+        "To use the Hass plugin use 'from plugins.hass import Hass' instead.",
     )
 
-
 if TYPE_CHECKING:
-    from ...models.config.app import AppConfig
+    pass
 
 
 class Hass(ADBase, ADAPI):
@@ -87,7 +86,6 @@ class Hass(ADBase, ADAPI):
                     case dict():
                         return True
         return False
-
 
     #
     # Internal Helpers
@@ -239,7 +237,8 @@ class Hass(ADBase, ADAPI):
         default: Any | None = None,
         namespace: str | None = None,
         copy: bool = True,
-    ) -> str: ...
+    ) -> str:
+        ...
 
     def get_tracker_state(self, *args, **kwargs) -> str:
         """Gets the state of a tracker.
@@ -457,7 +456,8 @@ class Hass(ADBase, ADAPI):
         hass_timeout: str | int | float | None = None,
         suppress_log_messages: bool = False,
         **data,
-    ) -> Any: ...
+    ) -> Any:
+        ...
 
     @utils.sync_decorator
     async def call_service(self, *args, timeout: str | int | float | None = None, **kwargs) -> Any:
@@ -1387,7 +1387,7 @@ class Hass(ADBase, ADAPI):
             'hours': hours,
             'minutes': minutes,
         }
-        duration = {k:v for k,v in duration.items() if v is not None}
+        duration = {k: v for k, v in duration.items() if v is not None}
 
         res = self.call_service(
             'calendar/get_events',

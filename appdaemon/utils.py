@@ -1,7 +1,7 @@
 import asyncio
+import cProfile
 import concurrent.futures
 import copy
-import cProfile
 import functools
 import inspect
 import io
@@ -32,22 +32,15 @@ from astral.location import Location
 from pydantic import BaseModel, ValidationError
 from pytz import BaseTzInfo
 
-from appdaemon.parse import parse_datetime
-from appdaemon.version import (
-    __version__,  # noqa: F401
-    __version_comments__,  # noqa: F401
-)
-
-from . import exceptions as ade
-from .parse import parse_timedelta
+from parse import parse_datetime
+import ad_exceptions as ade
+from parse import parse_timedelta
 
 logger = logging.getLogger("AppDaemon._utility")
 file_log = logger.getChild("file")
 
 if TYPE_CHECKING:
-    from .adbase import ADBase
-    from .appdaemon import AppDaemon
-
+    from adbase import ADBasef
 
 if platform.system() != "Windows":
     import pwd
@@ -99,7 +92,8 @@ class Formatter(object):
 
     def format_dict(self, value, indent):
         items = [
-            self.lfchar + self.htchar * (indent + 1) + repr(key) + ": " + (self.types[type(value[key]) if type(value[key]) in self.types else object])(self, value[key], indent + 1) for key in value
+            self.lfchar + self.htchar * (indent + 1) + repr(key) + ": " + (self.types[type(value[key]) if type(value[key]) in self.types else object])(self, value[key], indent + 1)
+            for key in value
         ]
         return "{%s}" % (",".join(items) + self.lfchar + self.htchar * indent)
 
@@ -301,7 +295,7 @@ def timeit(func):
             self.logger.exception(e)
         finally:
             elapsed_time = perf_counter() - start_time
-            self.logger.debug(f"Finished [{func.__name__}] in {elapsed_time * 10**3:.0f} ms")
+            self.logger.debug(f"Finished [{func.__name__}] in {elapsed_time * 10 ** 3:.0f} ms")
 
     return wrapper
 
@@ -366,9 +360,9 @@ def format_timedelta(td: str | int | float | timedelta | None) -> str:
             if seconds == 0:
                 return "No time"
             elif seconds < 0.1:
-                return f"{seconds * 10**3:.3f}ms"
+                return f"{seconds * 10 ** 3:.3f}ms"
             elif seconds < 1:
-                return f"{seconds * 10**3:.0f}ms"
+                return f"{seconds * 10 ** 3:.0f}ms"
             elif seconds < 25:
                 return f"{seconds:.1f}s"
             else:

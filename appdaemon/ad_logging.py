@@ -9,12 +9,11 @@ from logging import LogRecord, Logger, StreamHandler
 from logging.handlers import RotatingFileHandler
 from typing import TYPE_CHECKING, Any, Callable, Dict, List, Optional, Union
 
-
-import appdaemon.utils as utils
-from appdaemon.appdaemon import AppDaemon
+import utils as utils
+from appdaemon.ad_appdaemon import AppDaemon
 
 if TYPE_CHECKING:
-    from appdaemon.adapi import ADAPI
+    pass
 
 
 class DuplicateFilter(logging.Filter):
@@ -525,7 +524,7 @@ class Logging(metaclass=utils.Singleton):
             ``None`` or a list of the callback handles, 1 for each logging level above the one given
 
         """
-        pin_app, pin_thread =self.AD.threading.determine_thread(name, pin, pin_thread)
+        pin_app, pin_thread = self.AD.threading.determine_thread(name, pin, pin_thread)
 
         #
         # Add the callback

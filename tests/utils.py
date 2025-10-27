@@ -2,7 +2,7 @@ import logging
 from collections.abc import Generator, Iterable
 from datetime import datetime, timedelta
 from itertools import pairwise
-from logging import LogRecord
+from appdaemon.ad_logging import LogRecord
 
 import pytest
 

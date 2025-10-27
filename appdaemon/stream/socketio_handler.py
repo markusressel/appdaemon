@@ -1,8 +1,9 @@
-import socketio
 import json
 import traceback
 
-import appdaemon.utils as utils
+import socketio
+
+from appdaemon import utils
 
 
 class SocketIOHandler:

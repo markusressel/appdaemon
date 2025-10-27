@@ -5,15 +5,16 @@ from collections import defaultdict
 from logging import Logger
 from typing import TYPE_CHECKING, Any, Callable, Protocol
 
-from appdaemon import utils
-from appdaemon.exceptions import DomainException, NamespaceException, ServiceException
+import utils
+from ad_exceptions import DomainException, NamespaceException, ServiceException
 
 if TYPE_CHECKING:
-    from appdaemon.appdaemon import AppDaemon
+    pass
 
 
 class ServiceCallback(Protocol):
     """Simple :py:class:`~typing.Protocol` for callbacks for service results."""
+
     def __call__(self, result: Any) -> None:
         """Required form of the callback function for a service result."""
 
@@ -37,18 +38,17 @@ class Services:
     logger: Logger
     error: Logger
     services: dict[
-        str,                    # namespace
+        str,  # namespace
         dict[
-            str,                # domain
+            str,  # domain
             dict[
-                str,            # service
+                str,  # service
                 dict[str, Any]  # service info
             ]
         ]
     ] = {}
     services_lock: threading.RLock = threading.RLock()
     app_registered_services: defaultdict[str, set[str]] = defaultdict(set)  # TODO: remove this
-
 
     def __init__(self, ad: "AppDaemon"):
         self.AD = ad

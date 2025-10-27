@@ -6,26 +6,26 @@ import re
 import ssl
 import time
 import traceback
-from urllib.parse import urlparse
 import uuid
 from socket import gaierror
 from typing import TYPE_CHECKING, Callable, Optional
+from urllib.parse import urlparse
 
 import bcrypt
 import feedparser
 from aiohttp import web
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-import appdaemon.admin as adadmin
-import appdaemon.dashboard as addashboard
-import appdaemon.stream.adstream as stream
-import appdaemon.utils as utils
-from appdaemon.models.config import MainConfig
-
-from . import exceptions as ade
+import admin as adadmin
+import dashboard as addashboard
+import stream.adstream as stream
+import utils as utils
+from models.config import MainConfig
+import ad_exceptions as ade
 
 if TYPE_CHECKING:
-    from appdaemon.appdaemon import AppDaemon
+    pass
+
 
 def securedata(myfunc):
     """

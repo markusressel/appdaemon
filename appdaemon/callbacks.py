@@ -2,10 +2,10 @@ import asyncio
 from logging import Logger
 from typing import TYPE_CHECKING, Any
 
-import appdaemon.utils as utils
+import utils
 
 if TYPE_CHECKING:
-    from .appdaemon import AppDaemon
+    pass
 
 
 class Callbacks:

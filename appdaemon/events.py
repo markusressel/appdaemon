@@ -7,12 +7,11 @@ from copy import deepcopy
 from logging import Logger
 from typing import TYPE_CHECKING, Any, Protocol
 
-import appdaemon.utils as utils
-
-from .plugin_management import PluginBase
+from appdaemon import utils
+from appdaemon.plugin_management import PluginBase
 
 if TYPE_CHECKING:
-    from appdaemon.appdaemon import AppDaemon
+    pass
 
 
 class EventCallback(Protocol):
@@ -43,7 +42,7 @@ class Events:
         oneshot: bool = False,
         pin: bool | None = None,
         pin_thread: int | None = None,
-        kwargs: dict[str, Any] = None, # Intentionally not expanding the kwargs here so that there are no name clashes
+        kwargs: dict[str, Any] = None,  # Intentionally not expanding the kwargs here so that there are no name clashes
     ) -> str | list[str] | None:
         """Add an event callback to AppDaemon's internal dicts.
 
@@ -67,7 +66,7 @@ class Events:
         Returns:
             ``None`` or the reference to the callback handle.
         """
-        if oneshot: # this is still a little awkward, but it works until this can be refactored
+        if oneshot:  # this is still a little awkward, but it works until this can be refactored
             # This needs to be in the kwargs dict here that gets passed around later, so that the dispatcher knows to
             # cancel the callback after the first run.
             kwargs["oneshot"] = oneshot

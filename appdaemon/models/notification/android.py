@@ -3,8 +3,8 @@ from typing import Literal
 
 from pydantic import Field, field_serializer, field_validator
 
-from .base import NotificationData
 from .base import Action, Payload
+from .base import NotificationData
 
 
 class AndroidPayload(Payload, extra="forbid"):

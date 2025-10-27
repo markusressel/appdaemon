@@ -24,8 +24,7 @@ from appdaemon.threads import Threading
 from appdaemon.utility_loop import Utility
 
 if TYPE_CHECKING:
-    from appdaemon.http import HTTP
-    from appdaemon.logging import Logging
+    pass
 
 
 class AppDaemon:

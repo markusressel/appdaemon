@@ -1,7 +1,7 @@
 import appdaemon.adapi as adapi
 import appdaemon.adbase as adbase
-from appdaemon.appdaemon import AppDaemon
-from appdaemon.logging import Logging
+from appdaemon.ad_logging import Logging
+from appdaemon.ad_appdaemon import AppDaemon
 from appdaemon.models.config.app import AppConfig
 
 

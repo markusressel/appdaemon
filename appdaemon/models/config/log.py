@@ -3,7 +3,7 @@ from typing import Any
 
 from pydantic import BaseModel, Field, RootModel
 
-from .common import LogPath, LogLevel, ParsedTimedelta
+from models.config.common import LogPath, LogLevel, ParsedTimedelta
 
 SYSTEM_LOG_NAME_MAP = {
     "main_log": 'AppDaemon',

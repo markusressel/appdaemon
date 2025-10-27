@@ -1,4 +1,3 @@
-import logging
 import sys
 from abc import ABC
 from collections.abc import Iterable, Iterator
@@ -9,10 +8,10 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, Discriminator, Field, RootModel, Tag, field_validator
 from pydantic_core import PydanticUndefinedType
 
-from ... import exceptions as ade
-from ...dependency import reverse_graph
-from ...utils import read_config_file
-from .sequence import SequenceConfig
+from models.config.sequence import SequenceConfig
+import ad_exceptions as ade
+from dependency import reverse_graph
+from utils import read_config_file
 
 
 class GlobalModules(RootModel):
@@ -58,7 +57,6 @@ class AppConfig(BaseApp, extra="allow"):
     """Pin this app to a particular thread. This is used to ensure that the app is always run on the same thread."""
     pin_thread: int | None = None
     """Which thread ID to pin this app to."""
-
 
     log: str | None = None
     log_level: str | None = None
@@ -164,8 +162,8 @@ class AllAppConfig(RootModel):
             app_name: cfg.dependencies
             for app_name, cfg in self.root.items()
             if isinstance(cfg, (AppConfig, GlobalModule))
-            and not cfg.disable
-        } # fmt: skip
+               and not cfg.disable
+        }  # fmt: skip
 
     def reversed_dependency_graph(self) -> dict[str, set[str]]:
         """Maps each app to the other apps that depend on it"""
@@ -177,13 +175,13 @@ class AllAppConfig(RootModel):
             (app_name, cfg)
             for app_name, cfg in self.root.items()
             if isinstance(cfg, (BaseApp, SequenceConfig))
-        ) # fmt: skip
+        )  # fmt: skip
 
     def global_modules(self) -> list[GlobalModule]:
         return [
             cfg for cfg in self.root.values()
             if isinstance(cfg, GlobalModule)
-        ] # fmt: skip
+        ]  # fmt: skip
 
     def app_names(self) -> set[str]:
         """Returns all the app names for regular user apps and global module apps"""
@@ -198,7 +196,7 @@ class AllAppConfig(RootModel):
             for app_name, cfg in self.root.items()
             if isinstance(cfg, BaseApp) and
             cfg.config_path in paths
-        ) # fmt: skip
+        )  # fmt: skip
 
     @property
     def active_app_count(self) -> int:

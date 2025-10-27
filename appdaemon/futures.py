@@ -1,10 +1,10 @@
 import asyncio
 from collections import defaultdict
-from typing import TYPE_CHECKING
 from concurrent.futures import Future
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from appdaemon.appdaemon import AppDaemon
+    pass
 
 
 class Futures:
@@ -13,7 +13,7 @@ class Futures:
 
     AD: "AppDaemon"
     """Reference to the top-level AppDaemon container object"""
-    futures: dict[str , list[asyncio.Future]]
+    futures: dict[str, list[asyncio.Future]]
     """Dictionary of futures registered by app name"""
 
     def __init__(self, ad: "AppDaemon"):
@@ -24,11 +24,13 @@ class Futures:
     def add_future(self, app_name: str, future: asyncio.Future | Future):
         """Add a future to the registry and a callback that removes itself from the registry after it finishes."""
         self.futures[app_name].append(future)
+
         def safe_remove(f):
             try:
                 self.futures[app_name].remove(f)
             except ValueError:
                 pass
+
         future.add_done_callback(safe_remove)
 
         match future:

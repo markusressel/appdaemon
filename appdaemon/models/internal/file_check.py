@@ -1,8 +1,8 @@
+from collections.abc import Iterable
 from datetime import datetime
 from logging import Logger
 from pathlib import Path
 from typing import Any
-from collections.abc import Iterable
 
 from pydantic import BaseModel, Field
 

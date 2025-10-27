@@ -5,10 +5,10 @@ from functools import partial
 from pathlib import Path
 from typing import Iterable
 
-from . import utils
-from .dependency import find_all_dependents, get_dependency_graph, get_full_module_name, reverse_graph, topo_sort
-from .models.config.app import AllAppConfig, BaseApp
-from .models.internal.file_check import FileCheck
+import utils
+from dependency import find_all_dependents, get_dependency_graph, get_full_module_name, reverse_graph, topo_sort
+from models.config.app import AllAppConfig, BaseApp
+from models.internal.file_check import FileCheck
 
 
 @dataclass

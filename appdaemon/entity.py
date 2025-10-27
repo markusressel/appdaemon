@@ -7,14 +7,12 @@ from datetime import datetime, timedelta
 from logging import Logger
 from typing import TYPE_CHECKING, Any, overload
 
-from appdaemon import utils
-
-from .exceptions import TimeOutException
-from .state import StateCallbackType
+import utils
+from ad_exceptions import TimeOutException
+from state import StateCallbackType
 
 if TYPE_CHECKING:
-    from appdaemon import ADAPI
-    from appdaemon.appdaemon import AppDaemon
+    pass
 
 
 @dataclass
@@ -28,10 +26,11 @@ class Entity:
     _entity_id: str
     AD: "AppDaemon" = field(init=False)
     logger: Logger = field(init=False)
-    name: str  = field(init=False)
+    name: str = field(init=False)
 
     adapi: "ADAPI"
     _async_events: dict[str, asyncio.Event] = field(default_factory=lambda: defaultdict(asyncio.Event))
+
     # states_attrs = EntityAttrs()
 
     def __post_init__(self):
@@ -117,7 +116,7 @@ class Entity:
 
         """
         self.logger.debug("set state: %s, %s from %s", self.entity_id, kwargs, self.name)
-        return await self.adapi.set_state( # pyright: ignore[reportGeneralTypeIssues]
+        return await self.adapi.set_state(  # pyright: ignore[reportGeneralTypeIssues]
             entity_id=self.entity_id,
             namespace=self.namespace,
             state=state,
@@ -177,7 +176,7 @@ class Entity:
 
         """
         self.logger.debug("get state: %s, %s from %s", self.entity_id, self.namespace, self.name)
-        return await self.adapi.get_state( # pyright: ignore[reportGeneralTypeIssues]
+        return await self.adapi.get_state(  # pyright: ignore[reportGeneralTypeIssues]
             namespace=self.namespace,
             entity_id=self.entity_id,
             attribute=attribute,
@@ -200,7 +199,8 @@ class Entity:
         pin: bool | None = None,
         pin_thread: int | None = None,
         **kwargs: Any,
-    ) -> str: ...
+    ) -> str:
+        ...
 
     @utils.sync_decorator
     async def listen_state(self, callback: StateCallbackType, **kwargs: Any) -> str:
@@ -304,7 +304,7 @@ class Entity:
 
             >>> self.handle = self.my_entity.listen_state(self.my_callback, new="on", duration=60, immediate=True)
         """
-        return await self.adapi.listen_state( # pyright: ignore[reportGeneralTypeIssues]
+        return await self.adapi.listen_state(  # pyright: ignore[reportGeneralTypeIssues]
             callback,
             entity_id=self.entity_id,
             namespace=self.namespace,
@@ -406,7 +406,7 @@ class Entity:
             None
 
         Examples:
-            >>> from appdaemon.exceptions import TimeOutException
+            >>> from ad_exceptions import TimeOutException
             >>>
             >>> async def run_my_sequence(self):
             >>>     sequence_object = self.get_entity("sequence.run_the_thing")
@@ -422,7 +422,7 @@ class Entity:
         async_event = self._async_events[wait_id]
 
         try:
-            handle = await self.listen_state( # pyright: ignore[reportGeneralTypeIssues]
+            handle = await self.listen_state(  # pyright: ignore[reportGeneralTypeIssues]
                 self.entity_state_changed,
                 new=state,
                 attribute=attribute,

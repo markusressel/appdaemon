@@ -4,10 +4,10 @@ from typing import TYPE_CHECKING
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
-import appdaemon.utils as utils
+import utils
 
 if TYPE_CHECKING:
-    from appdaemon.appdaemon import AppDaemon
+    pass
 
 
 class Admin:

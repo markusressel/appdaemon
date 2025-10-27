@@ -1,7 +1,7 @@
 import logging
 
 import pytest
-from appdaemon.appdaemon import AppDaemon
+from appdaemon.ad_appdaemon import AppDaemon
 
 logger = logging.getLogger("AppDaemon._test")
 

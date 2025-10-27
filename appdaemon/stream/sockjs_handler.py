@@ -3,7 +3,7 @@ import traceback
 
 import sockjs
 
-from appdaemon import utils as utils
+from appdaemon import utils
 
 
 class SockJSHandler:

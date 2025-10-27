@@ -1,8 +1,9 @@
-import yaml
 import asyncio
 import copy
 
-from appdaemon.appdaemon import AppDaemon
+import yaml
+
+from appdaemon.ad_appdaemon import AppDaemon
 from appdaemon.plugin_management import PluginBase
 
 

@@ -5,12 +5,12 @@ from typing import TYPE_CHECKING
 from appdaemon import utils
 
 if TYPE_CHECKING:
-    from .hassplugin import HassPlugin
+    pass
 
 
 class ServiceCallStatus(Enum):
     OK = auto()
-    TIMEOUT =auto()
+    TIMEOUT = auto()
     TERMINATING = auto()
 
 
@@ -34,6 +34,7 @@ def looped_coro(coro, sleep_time: int | float):
 def hass_check(func):
     """Essentially swallows the function call if the Home Assistant plugin isn't connected, in which case the function will return None.
     """
+
     async def no_func():
         pass
 

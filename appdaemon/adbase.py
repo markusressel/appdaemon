@@ -4,12 +4,13 @@ from logging import Logger
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
-from appdaemon import adapi, utils
-from appdaemon.models.config.app import AllAppConfig, AppConfig
+import utils
+import adapi
+from models.config.app import AllAppConfig, AppConfig
 
 # Check if the module is being imported using the legacy method
 if __name__ == Path(__file__).name:
-    from appdaemon.logging import Logging
+    from ad_logging import Logging
 
     # It's possible to instantiate the Logging system again here because it's a singleton, and it will already have been
     # created at this point if the legacy import method is being used by an app. Using this accounts for the user maybe
@@ -19,10 +20,8 @@ if __name__ == Path(__file__).name:
         "To use the ADBase use 'from appdaemon import adbase' instead.",
     )
 
-
 if TYPE_CHECKING:
-    from .appdaemon import AppDaemon
-    from .logging import Logging
+    from ad_logging import Logging
 
 
 class Entities:  # @todo

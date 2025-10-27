@@ -5,7 +5,7 @@ import traceback
 import aiohttp
 from aiohttp import web
 
-from appdaemon import utils as utils
+from appdaemon import utils
 
 
 class WSHandler:

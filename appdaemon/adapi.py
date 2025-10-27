@@ -2,7 +2,6 @@ import asyncio
 import datetime as dt
 import functools
 import inspect
-import logging
 import re
 import sys
 import uuid
@@ -14,23 +13,22 @@ from logging import Logger
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, overload
 
-from appdaemon import dependency
-from appdaemon import exceptions as ade
-from appdaemon import utils
-from appdaemon.appdaemon import AppDaemon
-from appdaemon.entity import Entity
-from appdaemon.events import EventCallback
-from appdaemon.logging import Logging
-from appdaemon.models.config.app import AppConfig
-from appdaemon.parse import resolve_time_str
-from appdaemon.state import StateCallbackType
+import ad_exceptions as ade
+import dependency
+import utils
+from ad_logging import Logging
+from appdaemon.ad_appdaemon import AppDaemon
+from entity import Entity
+from events import EventCallback
+from models.config.app import AppConfig
+from parse import resolve_time_str
+from state import StateCallbackType
 
 T = TypeVar("T")
 
-
 # Check if the module is being imported using the legacy method
 if __name__ == Path(__file__).name:
-    from appdaemon.logging import Logging
+    from ad_logging import Logging
 
     # It's possible to instantiate the Logging system again here because it's a singleton, and it will already have been
     # created at this point if the legacy import method is being used by an app. Using this accounts for the user maybe
@@ -39,10 +37,8 @@ if __name__ == Path(__file__).name:
         "Importing 'adapi' directly is deprecated and will be removed in a future version. To use the ADAPI use 'from appdaemon import adapi' instead.",
     )
 
-
 if TYPE_CHECKING:
     from .models.config.app import AppConfig
-    from .plugin_management import PluginBase
 
 
 class ADAPI:
@@ -1415,7 +1411,8 @@ class ADAPI:
         pin: bool | None = None,
         pin_thread: int | None = None,
         **kwargs: Any,
-    ) -> str: ...
+    ) -> str:
+        ...
 
     @overload  # multiple entities
     @utils.sync_decorator
@@ -1434,7 +1431,8 @@ class ADAPI:
         pin: bool | None = None,
         pin_thread: int | None = None,
         **kwargs: Any,
-    ) -> list[str]: ...
+    ) -> list[str]:
+        ...
 
     @utils.sync_decorator
     async def listen_state(
@@ -2101,7 +2099,8 @@ class ADAPI:
         pin: bool | None = None,
         pin_thread: int | None = None,
         **kwargs: Any | Callable[[Any], bool],
-    ) -> str: ...
+    ) -> str:
+        ...
 
     @overload
     @utils.sync_decorator
@@ -2116,7 +2115,8 @@ class ADAPI:
         pin: bool | None = None,
         pin_thread: int | None = None,
         **kwargs: Any | Callable[[Any], bool],
-    ) -> list[str]: ...
+    ) -> list[str]:
+        ...
 
     @utils.sync_decorator
     async def listen_event(
@@ -2222,11 +2222,13 @@ class ADAPI:
 
     @overload
     @utils.sync_decorator
-    async def cancel_listen_event(self, handle: str, *, silent: bool = False) -> bool: ...
+    async def cancel_listen_event(self, handle: str, *, silent: bool = False) -> bool:
+        ...
 
     @overload
     @utils.sync_decorator
-    async def cancel_listen_event(self, handle: Iterable[str], *, silent: bool = False) -> dict[str, bool]: ...
+    async def cancel_listen_event(self, handle: Iterable[str], *, silent: bool = False) -> dict[str, bool]:
+        ...
 
     @utils.sync_decorator
     async def cancel_listen_event(self, handle: str | Iterable[str], *, silent: bool = False) -> bool | dict[str, bool]:
@@ -2309,7 +2311,7 @@ class ADAPI:
 
         """
         # The event might need the timeout argument passed through
-        if timeout != -1: # Only pass through valid values, which includes None
+        if timeout != -1:  # Only pass through valid values, which includes None
             # Convert to float if it's not None
             timeout = utils.parse_timedelta(timeout).total_seconds() if timeout is not None else timeout
             kwargs["timeout"] = timeout
@@ -2965,7 +2967,7 @@ class ADAPI:
                 else:
                     raise ValueError(f"Invalid sun event: {start_str}")
 
-                now = await self.get_now() # type: ignore
+                now = await self.get_now()  # type: ignore
                 _, offset = resolve_time_str(start_str, now=now, location=self.AD.sched.location)
                 func = functools.partial(func, *args, repeat=True, offset=offset)
             case _:
@@ -3057,7 +3059,7 @@ class ADAPI:
                 else:
                     raise ValueError(f"Invalid sun event: {start_str}")
 
-                now = await self.get_now() # type: ignore
+                now = await self.get_now()  # type: ignore
                 _, offset = resolve_time_str(start_str, now=now, location=self.AD.sched.location)
                 func = functools.partial(func, callback, *args, repeat=True, offset=offset)
             case _:
@@ -3078,7 +3080,7 @@ class ADAPI:
             pin_thread=pin_thread,
             **kwargs
         )  # fmt: skip
-        return await func() # type: ignore
+        return await func()  # type: ignore
 
     @utils.sync_decorator
     async def run_hourly(

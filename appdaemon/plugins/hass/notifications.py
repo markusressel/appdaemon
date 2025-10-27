@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import Field, model_validator, field_serializer, BaseModel
 
-from ...models.notification.android import AndroidData
+from appdaemon.models.notification.android import AndroidData
 
 
 class AndroidNotification(BaseModel, extra='forbid'):

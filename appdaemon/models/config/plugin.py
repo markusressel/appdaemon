@@ -6,8 +6,7 @@ from typing import Annotated, Any, Literal
 from pydantic import BaseModel, BeforeValidator, Field, SecretBytes, SecretStr, field_validator, model_validator
 from typing_extensions import deprecated
 
-
-from .common import CoercedPath, ParsedTimedelta
+from appdaemon.models.config.common import CoercedPath, ParsedTimedelta
 
 
 class PluginConfig(BaseModel, extra="allow"):

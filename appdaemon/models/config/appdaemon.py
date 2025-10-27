@@ -9,11 +9,10 @@ from pydantic import BaseModel, BeforeValidator, ConfigDict, Discriminator, Fiel
 from pytz.tzinfo import BaseTzInfo
 from typing_extensions import deprecated
 
+from appdaemon.models.config.common import CoercedPath, CoercedRelPath, ParsedTimedelta
+from appdaemon.models.config.misc import FilterConfig, NamespaceConfig
+from appdaemon.models.config.plugin import HASSConfig, MQTTConfig, PluginConfig
 from appdaemon.version import __version__
-
-from .common import CoercedPath, CoercedRelPath, ParsedTimedelta
-from .misc import FilterConfig, NamespaceConfig
-from .plugin import HASSConfig, MQTTConfig, PluginConfig
 
 
 def plugin_discriminator(plugin: dict[str, Any] | PluginConfig) -> Literal["hass", "mqtt", "custom"]:

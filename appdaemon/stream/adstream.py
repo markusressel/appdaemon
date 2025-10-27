@@ -5,9 +5,9 @@ import uuid
 
 import bcrypt
 
-import appdaemon.utils as utils
-from appdaemon.appdaemon import AppDaemon
-from appdaemon.exceptions import RequestHandlerException
+import utils as utils
+from appdaemon.ad_appdaemon import AppDaemon
+from appdaemon.ad_exceptions import RequestHandlerException
 from appdaemon.stream.socketio_handler import SocketIOHandler
 from appdaemon.stream.sockjs_handler import SockJSHandler
 from appdaemon.stream.ws_handler import WSHandler

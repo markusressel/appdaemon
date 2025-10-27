@@ -2,7 +2,7 @@ from typing import Literal
 
 from pydantic import BaseModel, HttpUrl, SecretStr
 
-from .common import CoercedPath
+from models.config.common import CoercedPath
 
 
 class HTTPConfig(BaseModel, extra="allow"):

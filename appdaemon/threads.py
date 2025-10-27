@@ -2,7 +2,6 @@ import asyncio
 import datetime
 import functools
 import inspect
-import logging
 import re
 import sys
 import threading
@@ -16,13 +15,12 @@ from typing import TYPE_CHECKING, Any, ClassVar
 
 import iso8601
 
-from . import exceptions as ade
-from . import utils
-from .models.config.app import AppConfig
+import ad_exceptions as ade
+import utils
+from models.config.app import AppConfig
 
 if TYPE_CHECKING:
-    from .adbase import ADBase
-    from .appdaemon import AppDaemon
+    pass
 
 
 class Threading:

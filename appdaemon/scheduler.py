@@ -1,6 +1,5 @@
 import asyncio
 import functools
-import logging
 import re
 import traceback
 import uuid
@@ -15,12 +14,10 @@ import pytz
 from astral import LocationInfo
 from astral.location import Location
 
-from . import parse, utils
+import parse, utils
 
 if TYPE_CHECKING:
-    from .adbase import ADBase
-    from .appdaemon import AppDaemon
-
+    pass
 
 time_regex_str = r"(?P<hour>\d+):(?P<minute>\d+):(?P<second>\d+)(?:\.(?P<microsecond>\d+))?"
 date_regex_str = r"^(?P<year>\d{4})-(?P<month>\d{2})-(?P<day>\d{2})" + r"(?:\s+" + f"{time_regex_str})?"

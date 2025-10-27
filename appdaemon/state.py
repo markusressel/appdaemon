@@ -9,12 +9,11 @@ from pathlib import Path
 from typing import (TYPE_CHECKING, Any, Awaitable, List, Optional,
                     Protocol, Set, Union, overload)
 
-from . import exceptions as ade
-from . import utils
+import ad_exceptions as ade
+import utils
 
 if TYPE_CHECKING:
-    from .adbase import ADBase
-    from .appdaemon import AppDaemon
+    pass
 
 
 class StateCallback(Protocol):
@@ -374,8 +373,8 @@ class State:
         """
         async with self.AD.callbacks.callbacks_lock:
             if (
-                (app_callbacks := self.AD.callbacks.callbacks.get(name, {})) and    # This app has callbacks
-                (callback := app_callbacks.get(handle, False))                      # This callback handle exists for it
+                (app_callbacks := self.AD.callbacks.callbacks.get(name, {})) and  # This app has callbacks
+                (callback := app_callbacks.get(handle, False))  # This callback handle exists for it
             ):  # fmt: skip
                 callback = self.AD.callbacks.callbacks[name][handle]
                 app_object = self.AD.app_management.objects[name].object
@@ -782,7 +781,7 @@ class State:
             # We assume that the state change will come back to us via the plugin
             self.logger.debug("sending event to plugin")
 
-            result = await set_plugin_state( # pyright: ignore[reportCallIssue]
+            result = await set_plugin_state(  # pyright: ignore[reportCallIssue]
                 namespace,
                 entity,
                 state=new_state["state"],
